@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101521"><title>AnimeVaifu vs world — прототип</title>
+<style>
+:root{--bg:#101521;--panel:#1b2433;--gold:#f2bd63;--text:#f4f0e8;--muted:#aab4c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 20%,#29364a,#101521 62%);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{padding:20px 24px 10px;max-width:1100px;margin:auto}h1{font-size:clamp(22px,4vw,34px);margin:0;color:var(--gold);letter-spacing:.04em}header p{margin:6px 0;color:var(--muted)}
+.rules{max-width:1100px;margin:0 auto;padding:8px 24px}.rules details{background:#1b2433;border:1px solid #39475b;border-radius:12px;padding:10px 14px}.rules summary{cursor:pointer;color:var(--gold);font-weight:700}.rules h2{font-size:15px;margin:10px 0 2px}.rules p{margin:2px 0;color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:auto;padding:12px 24px 30px;display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(260px,.9fr);gap:18px}
+.card{background:linear-gradient(145deg,#202b3b,#171e2b);border:1px solid #39475b;border-radius:16px;box-shadow:0 12px 36px #0005;padding:18px}
+.board-wrap{display:flex;justify-content:center}.board{display:grid;grid-template-columns:repeat(8,minmax(34px,53px));gap:5px;width:min(100%,460px);padding:8px;background:#0d1420;border:1px solid #536174;border-radius:12px;touch-action:manipulation}
+.tile{aspect-ratio:1;border:1px solid #ffffff35;border-radius:10px;display:grid;place-items:center;font-size:clamp(22px,4vw,34px);font-weight:900;color:#fff;cursor:grab;box-shadow:inset 0 -4px 0 #0005,0 2px 4px #0005;transition:transform .12s,filter .12s;user-select:none;touch-action:manipulation}.tile:active{cursor:grabbing}.tile:hover{filter:brightness(1.2);transform:translateY(-2px)}.tile.selected{outline:3px solid #fff;transform:scale(1.07);z-index:1}
+.g0{background:repeating-linear-gradient(45deg,#151515 0 5px,#dedede 5px 10px)}.g1{background:linear-gradient(145deg,#5bc4d0,#256985)}.g2{background:linear-gradient(145deg,#e8b84f,#a66a24)}.g3{background:radial-gradient(circle at 50% 48%,#fff7a3 0 7%,#e43145 8% 17%,#ffd447 18% 25%,#392078 26% 42%,#181525 43% 100%)}
+.tile.ability{box-shadow:inset 0 0 0 3px #f2bd63,0 0 12px #f2bd63aa}.tile.power{box-shadow:inset 0 0 0 3px #ff6af0,0 0 18px #ff6af0}
+.stats{display:flex;justify-content:space-between;gap:12px;margin:14px 0 8px;color:var(--muted)}.stats strong{color:var(--text)}
+.bar{height:12px;background:#0b111a;border-radius:20px;overflow:hidden;border:1px solid #ffffff1c}.fill{height:100%;transition:width .3s}.player-fill{background:linear-gradient(90deg,#4bc38a,#a8e477)}.boss-fill{background:linear-gradient(90deg,#d84f57,#ff955c)}
+.controls{display:flex;gap:10px;align-items:center;margin-top:14px}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--gold);color:#2c2113;font-weight:800;cursor:pointer}.note{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}
+.boss-card{display:flex;flex-direction:column;min-height:100%}.boss-art{flex:1;min-height:270px;border-radius:12px;margin:8px 0 14px;background:radial-gradient(ellipse at 50% 62%,#ba6b35 0,#543d3b 20%,#202b3b 65%);display:grid;place-items:center;overflow:hidden;position:relative}.boss-art:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#131a25)}.boss-sprite{width:min(78%,300px);max-height:82%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 12px 12px #0009);animation:boss-idle 2.4s ease-in-out infinite;z-index:1}.boss-name{font-size:20px;font-weight:800}.caption{color:var(--muted);font-size:13px}
+@keyframes boss-idle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}footer{text-align:center;color:#8290a2;font-size:12px;padding:0 20px 22px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:10px 12px 22px;gap:12px}header{padding:17px 14px 8px}.rules{padding:8px 12px}.boss-art{min-height:190px}.board{gap:4px;padding:6px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1>ANIMEVAIFU VS WORLD</h1><p>Собери команду из четырёх героев и одолей обоих злодеев</p></header>
+<section class="rules"><details open><summary>Правила игры</summary>
+<h2>Самоцветы</h2><p>Перетащи самоцвет на соседний, чтобы поменять их местами. Собери в ряд 3 самоцвета одного героя, чтобы убрать их с поля. Четыре создают самоцвет обычной способности, пять и больше — мощной.</p>
+<h2>Способности</h2><p>Сочетай самоцвет способности с самоцветами того же героя, чтобы её активировать.</p>
+<h2>Атаки врагов</h2><p>Враги атакуют и применяют способности с интервалом. Проигрыш наступает, когда здоровье падает до 0.</p>
+<h2>Путь к победе</h2><p>Каждый самоцвет в комбинации наносит 1 урон. Способности добавляют урон и особые эффекты. Победи всех врагов.</p></details></section>
+<main>
+<section class="card">
+<div class="stats"><span>ЗДОРОВЬЕ ИГРОКА</span><strong id="playerText">100 / 100</strong></div><div class="bar"><div class="fill player-fill" id="playerBar" style="width:100%"></div></div>
+<div class="stats"><span>БОСС</span><strong id="bossPhase">1 / 2</strong><span>УРОН</span><strong id="damage">0</strong></div>
+<div class="board-wrap"><div class="board" id="board" aria-label="Игровое поле"></div></div>
+<div class="controls"><button class="btn" id="restart">Новая битва</button><span class="caption">Перетащи самоцвет на соседний или нажми оба</span></div><div class="note" id="message" aria-live="polite">Собери 3 самоцвета одного героя в ряд.</div><div class="caption" id="effectTimers" aria-live="polite">Активных эффектов нет</div>
+</section>
+<section class="card boss-card">
+<div class="boss-name" id="bossName">Злодей 1</div><div class="caption">Босс <span id="bossPhaseRight">1 / 2</span></div>
+<div class="boss-art" aria-label="Босс"><img class="boss-sprite" id="bossPortrait" src="ChatExport_2026-11-14/МоделиПерсонажей/7f7e9374ccee70293dd51f7a09dffc4c.jpg" alt="Босс"></div>
+<div class="stats"><span>ЗДОРОВЬЕ БОССА</span><strong id="bossText">500 / 500</strong></div><div class="bar"><div class="fill boss-fill" id="bossBar" style="width:100%"></div></div>
+<p class="caption">Комбо наносит 1 урон за самоцвет. Способности усиливают атаку.</p>
+</section></main><footer>Игровой прототип · версия 0.2 · прогресс пока не сохраняется</footer>
+<script>
+(()=>{const W=8,H=8,TYPES=4,icons=['◈','●','✦','◉'],enemies=[{name:'Злодей 1',src:'ChatExport_2026-11-14/МоделиПерсонажей/7f7e9374ccee70293dd51f7a09dffc4c.jpg'},{name:'Злодей 2',src:'ChatExport_2026-11-14/МоделиПерсонажей/f20ff5733f92b99dcf8467035f97e09b.jpg'}];let grid=[],selected=null,bossIndex=0,boss=500,player=100,bossTurn=0,totalDamage=0,locked=false,gameOver=false,shieldUntil=0,doubleUntil=0,tripleUntil=0,stunUntil=0,playerStunUntil=0;
+const el=id=>document.getElementById(id),board=el('board'),heroOf=v=>v>=20?v-20:v>=10?v-10:v,abilityLevel=v=>v>=20?2:v>=10?1:0;
+function rand(){return Math.floor(Math.random()*TYPES)}
+function makeGrid(){const next=[];for(let r=0;r<H;r++){next[r]=[];for(let c=0;c<W;c++){let t;do{t=rand()}while((c>1&&heroOf(next[r][c-1])===t&&heroOf(next[r][c-2])===t)||(r>1&&heroOf(next[r-1][c])===t&&heroOf(next[r-2][c])===t));next[r][c]=t}}grid=next}
+function draw(){board.innerHTML='';grid.forEach((row,r)=>row.forEach((v,c)=>{const h=heroOf(v),lvl=abilityLevel(v),b=document.createElement('button');b.className='tile g'+h+(lvl?' ability':'')+(lvl===2?' power':'')+(selected&&selected[0]===r&&selected[1]===c?' selected':'');b.textContent=lvl===2?'✹':lvl===1?'✦':icons[h];b.setAttribute('aria-label',(lvl===2?'Мощная способность героя ':lvl===1?'Способность героя ':'Самоцвет героя ')+(h+1));b.draggable=true;b.onclick=()=>pick(r,c);b.ondragstart=e=>{selected=[r,c];e.dataTransfer.setData('text/plain',r+','+c)};b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const p=e.dataTransfer.getData('text/plain').split(',').map(Number);selected=p;pick(r,c)};board.appendChild(b)}));el('bossPhase').textContent=(bossIndex+1)+' / 2';el('bossPhaseRight').textContent=(bossIndex+1)+' / 2';el('bossName').textContent=enemies[bossIndex].name;el('bossPortrait').src=enemies[bossIndex].src;el('bossText').textContent=boss+' / 500';el('bossBar').style.width=(boss/5)+'%';el('playerText').textContent=player+' / 100';el('playerBar').style.width=player+'%';}
+function pick(r,c){if(locked||gameOver)return;if(Date.now()<playerStunUntil){el('message').textContent='Ты оглушён — подожди несколько секунд.';return;}if(!selected){selected=[r,c];draw();return}const [sr,sc]=selected;selected=null;if(Math.abs(sr-r)+Math.abs(sc-c)!==1){selected=[r,c];draw();return}locked=true;[grid[sr][sc],grid[r][c]]=[grid[r][c],grid[sr][sc]];const matches=findMatches();if(!matches.size){[grid[sr][sc],grid[r][c]]=[grid[r][c],grid[sr][sc]];el('message').textContent='Нет совпадения — выбери самоцветы одного героя.';locked=false;draw();return}bossTurn++;resolve(matches,r+','+c)}
+function findMatches(){const set=new Set();for(let r=0;r<H;r++)for(let c=0;c<W;c++){const h=heroOf(grid[r][c]);let end=c+1;while(end<W&&heroOf(grid[r][end])===h)end++;if(end-c>=3)for(let x=c;x<end;x++)set.add(r+','+x);let rend=r+1;while(rend<H&&heroOf(grid[rend][c])===h)rend++;if(rend-r>=3)for(let y=r;y<rend;y++)set.add(y+','+c)}return set}
+function multiplier(){const now=Date.now();return now<tripleUntil?3:now<doubleUntil?2:1}function updateEffectTimers(){const now=Date.now(),active=[];[[shieldUntil,'Щит'],[doubleUntil,'Урон ×2'],[tripleUntil,'Урон ×3'],[stunUntil,'Босс оглушён'],[playerStunUntil,'Вы оглушены']].forEach(([until,label])=>{if(until>now)active.push(label+' — '+((until-now)/1000).toFixed(1)+' с')});el('effectTimers').textContent=active.length?'Эффекты: '+active.join(' · '):'Активных эффектов нет'}function shuffleBoard(){let swaps=0,tries=0;while(swaps<12&&tries<300){tries++;let a=Math.floor(Math.random()*W*H),b=Math.floor(Math.random()*W*H);if(a===b)continue;let ar=Math.floor(a/W),ac=a%W,br=Math.floor(b/W),bc=b%W;[grid[ar][ac],grid[br][bc]]=[grid[br][bc],grid[ar][ac]];if(findMatches().size){[grid[ar][ac],grid[br][bc]]=[grid[br][bc],grid[ar][ac]]}else swaps++}}
+function abilityCells(hero,level,pos){const cells=new Set();if(hero===1&&level===1){const [r,c]=pos.split(',').map(Number);[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<H&&x>=0&&x<W).slice(0,3).forEach(([y,x])=>cells.add(y+','+x))}
+if(hero===1&&level===2)for(let r=0;r<H;r++)for(let c=0;c<W;c++)cells.add(r+','+c);
+if(hero===3&&level===1){const type=rand(),indices=Array.from({length:W*H},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.ceil(W*H/2));indices.forEach(i=>grid[Math.floor(i/W)][i%W]=type)}
+if(hero===3&&level===2){const choices=[0,1,2].sort(()=>Math.random()-.5).slice(0,2);choices.forEach(h=>activate(h,1,pos).forEach(k=>cells.add(k)))}
+return cells}
+function activate(hero,level,pos){if(hero===0&&level===1)player=Math.min(100,player+20);if(hero===0&&level===2){player=100;shieldUntil=Date.now()+10000}
+if(hero===2&&level===1)doubleUntil=Date.now()+15000;if(hero===2&&level===2){stunUntil=Date.now()+10000;tripleUntil=Date.now()+7000}
+return abilityCells(hero,level,pos)}
+function drop(cells){for(let c=0;c<W;c++){const vals=[];for(let r=H-1;r>=0;r--)if(!cells.has(r+','+c))vals.push(grid[r][c]);while(vals.length<H)vals.push(rand());for(let r=H-1,i=0;r>=0;r--,i++)grid[r][c]=vals[i]}}
+function resolve(matches,anchor=null){if(!matches.size){finishTurn();return}const count=matches.size,abilityKeys=[...matches].filter(k=>abilityLevel(grid[+k.split(',')[0]][+k.split(',')[1]])>0);let dmg=count*multiplier(),effect='';const extra=new Set();
+if(abilityKeys.length){for(const key of abilityKeys){const [r,c]=key.split(',').map(Number),v=grid[r][c],hero=heroOf(v),lvl=abilityLevel(v);dmg+=lvl===2?15:5;activate(hero,lvl,key).forEach(k=>extra.add(k));effect+=' Способность героя '+(hero+1)+(lvl===2?' мощная':' обычная')+' активирована.'}}
+else if(count>=4){const keep=anchor&&matches.has(anchor)?anchor:[...matches][0],[r,c]=keep.split(',').map(Number);grid[r][c]=(count>=5?20:10)+heroOf(grid[r][c]);matches.delete(keep);effect=count>=5?' Создан мощный самоцвет способности.':' Создан самоцвет обычной способности.'}
+boss=Math.max(0,boss-dmg);totalDamage+=dmg;el('damage').textContent=totalDamage;el('message').textContent='Комбинация '+count+': '+count+(dmg>count?' урона и '+(dmg-count)+' дополнительного урона.':' урона.')+effect;
+const cleared=new Set([...matches,...extra]);cleared.forEach(k=>{const [r,c]=k.split(',').map(Number);grid[r][c]=-1});drop(cleared);draw();setTimeout(()=>{const next=findMatches();if(next.size)resolve(next);else finishTurn()},220)}
+function finishTurn(){if(boss<=0){if(bossIndex<enemies.length-1){bossIndex++;boss=500;bossTurn=0;draw();el('message').textContent='Злодей повержен! Выходит '+enemies[bossIndex].name+'.';locked=false;return}gameOver=true;locked=true;el('message').textContent='Победа! Все враги побеждены.';return}
+if(player<=0){gameOver=true;locked=true;el('message').textContent='Поражение: здоровье опустилось до 0.';return}
+if(bossTurn>=3){bossTurn=0;const now=Date.now();if(now>=stunUntil){if(now>=shieldUntil)player=Math.max(0,player-10);if(bossIndex===0){playerStunUntil=now+2500;el('message').textContent=now<shieldUntil?'Первый босс оглушил тебя, но щит поглотил урон.':'Первый босс наносит 10 урона и оглушает на 2,5 секунды.'}else{shuffleBoard();boss=Math.min(500,boss+20);el('message').textContent=now<shieldUntil?'Второй босс перемешал поле и восстановил 20 HP; щит поглотил урон.':'Второй босс наносит 10 урона, перемешивает поле и восстанавливает 20 HP.'}}else el('message').textContent='Босс оглушён и пропускает атаку.';draw();if(player<=0){gameOver=true;locked=true;el('message').textContent='Поражение: здоровье опустилось до 0.';return}}
+locked=false}
+el('restart').onclick=()=>{bossIndex=0;boss=500;player=100;bossTurn=0;totalDamage=0;locked=false;gameOver=false;shieldUntil=doubleUntil=tripleUntil=stunUntil=playerStunUntil=0;selected=null;el('damage').textContent='0';el('message').textContent='Собери 3 самоцвета одного героя в ряд.';updateEffectTimers();makeGrid();draw()};setInterval(updateEffectTimers,200);makeGrid();draw()})();
+</script></body></html>
