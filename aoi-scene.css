@@ -1,0 +1,13 @@
+#aoi-scene[hidden]{display:none!important}
+body.aoi-active{overflow:hidden}
+#aoi-scene{position:fixed;inset:0;z-index:11000;overflow:auto;display:grid;place-items:center;padding:24px;background:#101824;color:#eee7da;font:18px/1.7 Georgia,serif}
+#aoi-scene article{box-sizing:border-box;width:min(100%,700px);padding:30px;background:#192331;border:1px solid #8297a4;border-radius:12px}
+#aoi-scene small{color:#b7d1dc;font:12px system-ui;letter-spacing:2px}
+#aoi-scene h1{color:#d8edf2;font-size:29px}
+#aoi-scene h2{color:#a6dfeb;font:18px system-ui}
+#aoi-scene .aoi-text{min-height:135px;white-space:pre-wrap}
+#aoi-scene .aoi-warning{color:#edc48d;font:14px system-ui}
+#aoi-scene button{width:100%;padding:13px 17px;text-align:left;background:#283b4a;color:#fff;border:1px solid #85a9b9;border-radius:7px;font:15px/1.5 system-ui;cursor:pointer}
+#aoi-scene button:hover{background:#365363}
+#aoi-scene button:focus-visible{outline:2px solid #a6dfeb;outline-offset:3px}
+@media(max-width:650px){#aoi-scene{padding:16px}#aoi-scene article{padding:20px}#aoi-scene h1{font-size:24px}}

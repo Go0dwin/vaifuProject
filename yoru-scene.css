@@ -1,0 +1,10 @@
+#yoru-scene[hidden],#yoru-scene [hidden]{display:none!important}body.yoru-active{overflow:hidden}body.yoru-active>header,body.yoru-active>main,body.yoru-active>footer{visibility:hidden}
+#yoru-scene{position:fixed;inset:0;z-index:11000;overflow:auto;background:#101522;color:#eee7da;font:18px/1.7 Georgia,serif}
+.yoru-layout{max-width:1100px;min-height:100%;margin:auto;display:grid;grid-template-columns:minmax(220px,40%) 1fr;align-items:center;gap:36px;padding:32px}
+.yoru-layout img{width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
+.yoru-layout article{padding:26px;background:#191e2c;border:1px solid #847352;border-radius:12px}
+.yoru-layout small{color:#bba782;font:12px system-ui;letter-spacing:2px}.yoru-layout h1{font-size:29px;color:#edd9b2}.yoru-layout h2{font:18px system-ui;color:#9de3d9}
+#yoru-text{min-height:135px;white-space:pre-wrap}
+#yoru-scene button{display:block;width:100%;margin-top:12px;padding:13px 17px;text-align:left;background:#29263e;color:#fff0df;border:1px solid #9480ac;border-radius:7px;font:15px/1.5 system-ui;cursor:pointer}
+#yoru-scene button:hover{background:#403654}#yoru-scene button:focus-visible{outline:2px solid #8be6d7;outline-offset:3px}#yoru-warning{color:#edc48d;font:14px system-ui}
+@media(max-width:650px){.yoru-layout{grid-template-columns:1fr;padding:16px;gap:16px}.yoru-layout img{max-height:35vh}.yoru-layout article{padding:20px}.yoru-layout h1{font-size:24px}}

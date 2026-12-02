@@ -1,0 +1,30 @@
+body.vn-active{overflow:hidden}
+body.vn-active>header,body.vn-active>main,body.vn-active>footer{visibility:hidden}
+#avw-prologue[hidden],#avw-prologue [hidden]{display:none!important}
+#avw-prologue{position:fixed;inset:0;z-index:10000;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#243b48 0,#171c2a 40%,#0b0d16 85%);color:#efe9e0;font:17px/1.7 Georgia,serif;text-align:left}
+#avw-prologue *{box-sizing:border-box}
+#avw-prologue .vn-shell{max-width:1040px;margin:auto;padding:24px 28px 40px}
+#avw-prologue .vn-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0;background:none;font:11px/1.5 system-ui,sans-serif;letter-spacing:2px;color:#b6b5b8}
+#avw-prologue button{background:#242936;border:1px solid #897a60;border-radius:5px;color:#f4e9d4;padding:11px 18px;font:14px/1.4 system-ui,sans-serif;cursor:pointer;letter-spacing:0}
+#avw-prologue button:hover{background:#343d4e}
+#avw-prologue button:focus-visible,#avw-prologue input:focus-visible,#avw-prologue summary:focus-visible{outline:2px solid #9be5df;outline-offset:4px}
+#avw-prologue button:disabled{opacity:.4;cursor:default}
+#avw-prologue .vn-emblem{width:115px;height:160px;border:2px solid #a5936c;border-radius:55% 55% 12px 12px;margin:30px auto 15px;display:grid;place-items:center;font-size:40px;letter-spacing:8px;color:#c8b88e;box-shadow:0 0 70px #5fb7c32b,inset 0 0 30px #5fb7c32b;background:linear-gradient(150deg,#3d6873aa,#111521)}
+#avw-prologue .vn-title{text-align:center}
+#avw-prologue .vn-title small{font:11px system-ui,sans-serif;letter-spacing:3px;color:#9bc4c9}
+#avw-prologue h1{margin:8px 0;font-size:clamp(26px,5vw,42px);font-weight:normal;color:#f1e2c7}
+#avw-prologue .vn-title p{font-size:14px;color:#acb0be;margin:0 0 25px}
+#avw-prologue .vn-dialog{border:1px solid #80735a66;border-top:2px solid #a5936c;background:#10141eef;padding:25px 32px;border-radius:6px}
+#vn-speaker{font:14px system-ui,sans-serif;letter-spacing:1px;color:#d5bd8f;min-height:20px}
+#vn-text{white-space:pre-wrap;min-height:125px;margin:17px 0 22px;font-size:clamp(18px,2.4vw,23px);line-height:1.7;cursor:pointer}
+#avw-prologue .vn-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#avw-prologue .vn-help{display:block;margin-top:20px;color:#939cac;font:12px/1.7 system-ui,sans-serif}
+#vn-status{color:#eac891;font:13px/1.5 system-ui,sans-serif}
+#vn-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+#vn-form label{width:100%;font:14px system-ui,sans-serif}
+#vn-name{background:#080d15;color:#f5eee1;border:1px solid #a5936c;border-radius:5px;padding:12px;font:18px system-ui,sans-serif;max-width:100%;width:270px}
+#vn-history{margin-top:20px;color:#b2bac7;font:14px/1.7 system-ui,sans-serif}
+#vn-history summary{cursor:pointer}
+#vn-log{max-height:220px;overflow:auto}
+#vn-log p{border-bottom:1px solid #ffffff12;padding-bottom:10px;white-space:pre-wrap}
+@media(max-width:600px){#avw-prologue .vn-shell{padding:16px 14px 25px}#avw-prologue .vn-dialog{padding:20px}#avw-prologue .vn-emblem{margin-top:20px;width:78px;height:105px;font-size:28px}#avw-prologue .vn-top{letter-spacing:1px}#vn-text{min-height:150px}}

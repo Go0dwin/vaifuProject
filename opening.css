@@ -1,0 +1,19 @@
+.opening-menu{overflow:auto;align-items:safe center!important;background:radial-gradient(ellipse at 50% 35%,#314552 0%,#181624 45%,#090912 100%)!important}
+.opening-menu>div{width:min(100%,420px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 24px;border:1px solid #b69b654d;background:#0b0d16c9;box-shadow:0 20px 80px #0009}
+.opening-menu h1{margin:0;color:#f3e4c5;font:normal clamp(25px,5vw,38px)/1.2 Georgia,serif;letter-spacing:.08em}
+.opening-menu p{order:5;margin:10px 0 0;color:#abb0bd;font:12px/1.5 system-ui,sans-serif}
+.opening-menu button{width:min(100%,270px);padding:13px;letter-spacing:.08em}
+.opening-ornament{color:#c9b17c;font-size:34px;text-shadow:0 0 25px #8ad5d1}
+.opening-settings{width:min(100%,270px);color:#ded2bd;text-align:left;font:14px/1.5 system-ui,sans-serif}
+.opening-settings summary{cursor:pointer;text-align:center;padding:10px;border:1px solid #897a60;border-radius:5px}
+.opening-settings label{display:block;padding:8px 2px}
+.opening-settings input{accent-color:#9bc4c9}
+.opening-settings summary:focus-visible,.opening-settings input:focus-visible{outline:2px solid #9be5df;outline-offset:3px}
+.opening-reduced-motion #avw-prologue .vn-stranger{animation:none;transition:none}
+#avw-prologue .vn-stranger{position:relative;height:180px;width:160px;margin:-8px auto 12px;opacity:.65;transition:opacity .3s,transform .3s;animation:stranger-arrive .6s ease both}
+#avw-prologue .vn-stranger::before{content:'';position:absolute;top:9px;left:55px;width:50px;height:62px;border-radius:50% 50% 42% 42%;background:linear-gradient(110deg,#536276,#171b2a);box-shadow:0 0 24px #8ab7c140}
+#avw-prologue .vn-stranger::after{content:'';position:absolute;left:15px;bottom:0;width:130px;height:115px;clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);background:linear-gradient(110deg,#344e65,#111621 70%);border-radius:48% 48% 8px 8px}
+#avw-prologue .vn-stranger.speaking{opacity:1;transform:scale(1.03)}
+@keyframes stranger-arrive{from{opacity:0;transform:translateY(15px)}to{opacity:.65;transform:translateY(0)}}
+@media(max-width:600px){#avw-prologue .vn-stranger{height:130px;transform:scale(.8);margin:-22px auto -4px}}
+@media(prefers-reduced-motion:reduce){#avw-prologue .vn-stranger{animation:none;transition:none}}
